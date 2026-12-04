@@ -160,7 +160,7 @@ tr:hover td { background: var(--surface-2); }
 </style>
 </head>
 <body>
-<h1>Discos Olvidados — REPEAT-ONE</h1>
+<h1>Discos Olvidados — tumtumpa</h1>
 <div id="status"></div>
 <button class="secondary" style="margin-bottom:16px" onclick="refreshData()">Actualizar (recalcular)</button>
 <div class="tabs">

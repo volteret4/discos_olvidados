@@ -5,7 +5,7 @@ Muestra los álbumes y artistas de la colección propia
 según Last.fm (`lastfm_stats.db`), y si además están respaldados en
 qBittorrent (vía `music.db` de `services/trasvase`) — para decidir qué
 borrar con más confianza. Parte de
-[repeat-one](https://github.com/volteret4/repeat-one).
+[tumtumpa](https://github.com/volteret4/tumtumpa).
 
 ## Cómo funciona
 
