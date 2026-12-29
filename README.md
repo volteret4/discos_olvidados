@@ -5,7 +5,9 @@ Muestra los álbumes y artistas de la colección propia
 según Last.fm (`lastfm_stats.db`), y si además están respaldados en
 qBittorrent (vía `music.db` de `services/trasvase`) — para decidir qué
 borrar con más confianza. Parte de
-[tumtumpa](https://github.com/volteret4/tumtumpa).
+[tumtumpa](https://github.com/volteret4/tumtumpa-web).
+
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/discos_olvidados/)
 
 ## Cómo funciona
 
@@ -24,6 +26,24 @@ borrar con más confianza. Parte de
 - Sin base de datos propia ni secretos — solo lee las tres SQLite que ya
   usan otros servicios del repo.
 
+## Instalación
+
+Necesitas Docker.
+
+```bash
+git clone https://github.com/volteret4/discos_olvidados.git && cd discos_olvidados && cp .env.example .env
+```
+
+```bash
+docker build -t discos-olvidados .
+```
+
+```bash
+docker run -d --name discos-olvidados --restart unless-stopped --env-file .env -v /ruta/a/lastfm_stats.db:/data/lastfm_stats.db:ro -v /ruta/a/musica_local.sqlite:/musica_local.sqlite:ro -v /ruta/a/music.db:/trasvase.db:ro -p 5000:5000 discos-olvidados
+```
+
+Las tres bases vienen de [scrobbles](https://github.com/volteret4/scrobbles), [music-fuzzy](https://github.com/volteret4/mfuz) y [trasvase](https://github.com/volteret4/trasvase_moode_lidarr).
+
 ## Variables de entorno
 
 ```bash
@@ -34,6 +54,10 @@ PORT=5000
 ```
 
 ## Uso
+
+Abre <http://localhost:5000>. Ordena las tablas y filtra por artista, género o sello para decidir qué borrar. **Actualizar** recalcula los datos.
+
+Sin Docker:
 
 ```bash
 pip install -r requirements.txt
